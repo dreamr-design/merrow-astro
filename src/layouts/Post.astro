@@ -1,0 +1,34 @@
+---
+import Base from './Base.astro';
+import { site } from '../site.config.mjs';
+import { url, postDate } from '../lib/helpers.mjs';
+
+const { post } = Astro.props;
+---
+<Base title={post.title} description={post.description}>
+<main id="main">
+    <article class="post">
+      <header class="post-head">
+        <div class="container post-narrow">
+          <p class="kicker">The Avenue Letter &middot; Merrow &amp; Lisle</p>
+          <h1>{post.title}</h1>
+          <p class="post-meta"><span>From Greenwich Avenue</span><span>{postDate(post.date)}</span></p>
+        </div>
+      </header>
+
+      <div class="container post-wide">
+        <figure class="window post-lead">
+          <img src={url('/assets/' + post.cover)} width="1200" height="800" alt={post.alt}>
+        </figure>
+      </div>
+
+      <div class="container post-narrow">
+        <div class="post-body">
+          <slot />
+        </div>
+
+        <p class="post-back"><a class="link-arrow" href={url('/blog/')}>Back to the Journal</a></p>
+      </div>
+    </article>
+  </main>
+</Base>
